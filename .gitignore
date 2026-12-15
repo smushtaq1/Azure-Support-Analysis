@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+# Generated reports and source data must never be committed.
+*.xlsx
+*.csv
+cache/
+output/

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Azure Reliability Evidence Brief</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; background: #f4f6f9; color: #17283b; font: 16px/1.5 "Segoe UI", Arial, sans-serif }
+  header { background: #0a2540; color: white; padding: 2rem max(1.25rem, calc((100% - 72rem)/2)) }
+  header h1 { margin: .15em 0; font-size: clamp(1.8rem, 4vw, 2.8rem); line-height: 1.15 }
+  header p { margin: .4rem 0; color: #d3e2f1 }
+  nav { display: flex; flex-wrap: wrap; gap: .55rem 1.15rem; margin-top: 1rem }
+  nav a { color: #ffda84 }
+  a { color: #0a59a3 }
+  main { max-width: 75rem; margin: auto; padding: 1.4rem 1.25rem 3rem }
+  h2 { font-size: 1.35rem; margin: 0 0 .45rem }
+  h3 { font-size: 1.05rem; margin: 0 }
+  p { margin: .35rem 0 .75rem }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1rem }
+  .two { grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr)) }
+  section, article, .kpi { padding: 1rem 1.15rem; border-radius: .65rem; background: white; box-shadow: 0 1px 3px #17283b17 }
+  section { margin-bottom: 1rem; scroll-margin-top: 1rem }
+  .kpis { margin: 1rem 0 }
+  .kpi { border-left: .3rem solid #1e69b4 }
+  .kpi strong { display: block; font-size: 1.85rem; line-height: 1.25 }
+  .note { background: #fff3d4; border: 1px solid #e6ca82 }
+  .muted, .tag { color: #46596f; font-size: .92rem }
+  .tag { margin: 0; font-weight: 600 }
+  .case-details-link { display: inline-block; margin-top: .55rem }
+  .case-details { margin-top: .8rem; padding-top: .8rem; border-top: 1px solid #dfe6ef; scroll-margin-top: 1rem }
+  .case-details:not(:target) { display: none }
+  .case-details h4 { margin: 0 }
+  .drill td { text-align: left; vertical-align: top }
+  .drill td:nth-child(2), .drill td:nth-child(3) { white-space: nowrap }
+  .sev-list td:nth-child(4), .sev-list td:nth-child(5) { white-space: nowrap }
+  #sev-analysis { margin-top: 1.4rem; scroll-margin-top: 1rem }
+  .table { overflow-x: auto }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums }
+  th, td { padding: .5rem; border-bottom: 1px solid #dfe6ef; text-align: right }
+  th:first-child { text-align: left }
+  thead { background: #edf3fa }
+  tbody th { font-weight: 500 }
+  details { margin-top: .8rem }
+  summary { cursor: pointer; font-weight: 600 }
+  li { margin-bottom: .45rem }
+  @media print {
+    body, header { background: white; color: black }
+    header { padding: .5rem 1.25rem }
+    header p { color: black }
+    nav { display: none }
+    section, article, .kpi { box-shadow: none; border: 1px solid #aaa }
+    article, tr { break-inside: avoid }
+  }
+</style>
+</head>
+<body>
+<header>
+  <p>Microsoft account review &middot; Internal management briefing</p>
+  <h1>Azure Reliability Evidence Brief</h1>
+  <p>Azure support history and VM Stability monitoring &middot; Ticket opening months: $period</p>
+  <nav aria-label="Report sections">
+    <a href="#causes">Failure evidence</a><a href="#sev-analysis">Sev A / Sev 1 analysis</a><a href="#correlation">Monitoring correlation</a>
+    <a href="#impact">Business impact</a><a href="#trend">Monthly view</a><a href="#asks">Asks for Microsoft</a>
+  </nav>
+</header>
+<main>
+  <section class="note" aria-labelledby="readout">
+    <h2 id="readout">Executive readout</h2>
+    <p>Of <strong>$total support tickets</strong>, ticket history clearly attributes $yes to Microsoft and points to Microsoft as the likely cause of another $likely. Combined, that is <strong>$attributed tickets ($share)</strong>. The workbook classifies $no as not Microsoft-attributed and $unknown as unknown or not established.</p>
+    <p><strong>These are ticket counts, not a count of distinct outages or an Azure availability rate.</strong> The monitoring feed includes advisories and remediation messages, and has no VM-hours denominator.</p>
+  </section>
+  <div class="grid kpis" aria-label="Key figures">
+    <div class="kpi"><strong>$hardware</strong>Physical hardware failure tickets</div>
+    <div class="kpi"><strong>$software</strong>Azure software or firmware failure tickets, excluding the billing, management and reporting group</div>
+    <div class="kpi"><strong>$management</strong>Additional Azure software defect tickets: billing, management or reporting</div>
+    <div class="kpi"><strong>$linked</strong>Corroborated ticket links to $linked_events distinct monitoring IDs</div>
+  </div>
+  <section id="causes">
+    <h2>Failure evidence</h2>
+    <p>Start with the workbook's attribution, then use the ticket history to identify a failure mechanism. A host fault or unspecified network component failure is not automatically a physical hardware failure. A firmware or host OS defect is counted as software. Neither category, on its own, proves downtime.</p>
+    <div class="grid two">
+      <div>
+        <h3>Workbook cause groups</h3>
+        <div class="table"><table aria-label="Workbook cause groups"><thead><tr><th scope="col">Group</th><th scope="col">Yes + Likely</th></tr></thead><tbody>$broad</tbody></table></div>
+      </div>
+      <div>
+        <h3>Reviewed cause breakdown</h3>
+        <p class="muted">The first six rows break down the platform-defect group. Maintenance and the other workbook groups remain separate. Select a cause to list its tickets.</p>
+        <div class="table"><table aria-label="Reviewed cause breakdown"><thead><tr><th scope="col">Cause</th><th scope="col">Yes</th><th scope="col">Likely</th><th scope="col">Total</th></tr></thead><tbody>$mechanisms</tbody></table></div>
+      </div>
+    </div>
+    $cause_details
+    <h3 id="sev-analysis">Sev A / Sev 1 tickets: opened or escalated</h3>
+    <p><strong>$sev_total tickets</strong> were opened at, or escalated to, Sev A or Sev 1: $sev_opened opened at that level and $sev_escalated escalated after opening. Their highest recorded severity is Sev A for $sev_highest_a and Sev 1 for $sev_highest_one. $sev_link</p>
+    <ul>$sev_findings</ul>
+    <div class="grid two">
+      <div>
+        <h3>Attribution by how the ticket reached Sev A / Sev 1</h3>
+        <div class="table"><table aria-label="Sev A and Sev 1 attribution"><thead><tr><th scope="col">Attribution</th><th scope="col">Opened at Sev A / 1</th><th scope="col">Escalated</th><th scope="col">Total</th></tr></thead><tbody>$sev_attr</tbody></table></div>
+      </div>
+      <div>
+        <h3>Microsoft-attributed Sev A / Sev 1 tickets by reviewed cause</h3>
+        <div class="table"><table aria-label="Microsoft-attributed Sev A and Sev 1 tickets by cause"><thead><tr><th scope="col">Cause</th><th scope="col">Yes</th><th scope="col">Likely</th><th scope="col">Total</th></tr></thead><tbody>$sev_causes</tbody></table></div>
+      </div>
+    </div>
+    <p class="muted">Source: the workbook's opening severity and highest recorded severity. Sev 1 means critical business system down; Sev A means critical business system degraded. Attribution and causes use the same workbook labels and reviewed mechanisms as the tables above. These are ticket counts, not distinct outages.</p>
+    $sev_details
+  </section>
+  <section id="correlation">
+    <h2>Monitoring correlation</h2>
+    <p>The <a href="https://azuremonitoringalert.azurewebsites.net/">Azure VM Stability Report</a> export has <strong>$incidents distinct alert IDs</strong>, $alerts resource-alert rows and $updates investigation/remediation updates. Recorded alert starts span <strong>$span (UTC)</strong>; $missing_starts alert IDs have no recorded start. This is the observed date range, not proof of continuous coverage.</p>
+    <div class="table"><table aria-label="Monitoring correlation status"><thead><tr><th scope="col">Link status</th><th scope="col">Yes</th><th scope="col">Likely</th><th scope="col">No</th><th scope="col">Unknown</th><th scope="col">Total</th></tr></thead><tbody>$coverage</tbody></table></div>
+    <details open><summary>How links were assessed</summary>
+      <p>Candidate links require the same full Azure resource ID and a recorded alert start within two hours either side of the workbook's reported problem start. The ticket creation time and alert notification time are not substitutes. A corroborated link also required a consistent failure or recovery described in both records. The match corroborates the operational event, not necessarily its cause or business impact.</p>
+      <p>No direct shared alert IDs were found in the condensed ticket evidence. The July 22 Service Health case and the July 23 placement-logic case were not merged. The April 28 Aviatrix ticket explicitly duplicates the April 29 live-migration ticket; the November 2 SQL RCA is a follow-up, not evidence of another outage. These records remain in ticket totals. A fleet-wide count of distinct outages is not established.</p>
+    </details>
+  </section>
+  <section id="impact">
+    <h2>Documented business and workload impact</h2>
+    <h3>Customer disruption in the Major Incidents reports</h3>
+    <ul>
+      <li><strong>Host hardware and networking failures reached customers.</strong> The January 28 host networking component failure affected APAC customers for 55 minutes. On April 20, a physical host failure interrupted flight search for 4 minutes; check-in held steady.</li>
+      <li><strong>Maintenance and workload recovery are different measurements.</strong> On July 9, database clusters recovered in about 90 seconds after a host networking reset, but booking and check-in volumes were affected for 17 minutes. On September 24, a 9-second VM network freeze accompanied 19 minutes of service disruption.</li>
+      <li><strong>The longest disruption was not a confirmed Azure outage.</strong> On August 11, flight search was unavailable for 217 minutes after certificate renewal retriggered hostname validation. Booking and check-in stayed operational. The case documents expected validation behavior and a DNS configuration mismatch.</li>
+    </ul>
+    $major_incidents
+    <h3>Selected ticket-history and monitoring examples</h3>
+    <p class="muted">These examples include workload-only impacts and cases outside the Major Incidents emails. Examples that also appear above are not additional incidents.</p>
+    <p class="muted">More details opens the actual Microsoft support case and its communication history in a new tab. Microsoft sign-in and case access are required. Expand RCA summary to read the report's reviewed summary; it may differ from the condensed workbook notes used for the counts above.</p>
+    <div class="grid two">$cases</div>
+  </section>
+  <section id="trend">
+    <h2>Monthly ticket trend</h2>
+    <p class="muted">Grouped by ticket opening month, not by start of impact.</p>
+    <div class="table"><table aria-label="Monthly ticket trend"><thead><tr><th scope="col">Month</th><th scope="col">Yes</th><th scope="col">Likely</th><th scope="col">No</th><th scope="col">Unknown</th><th scope="col">Total</th></tr></thead><tbody>$trend</tbody></table></div>
+  </section>
+  <section id="asks">
+    <h2>Asks for Microsoft</h2>
+    <ol>
+      <li><strong>Prevent repeat failures.</strong> Provide engineering owners, fix IDs, verified rollout dates and validation results for host networking, live migration and shared-storage failure modes.</li>
+      <li><strong>Make notifications and RCAs traceable.</strong> Put shared tracking IDs, actual UTC impact windows, and affected-resource lists in Service Health, Resource Health and support RCAs. Clarify how predictive advisories differ from actual service impact.</li>
+      <li><strong>Improve recovery.</strong> Review delayed redeployment and customer recovery actions. Agree on detection, mitigation, recovery and RCA targets, then measure them against a shared incident register.</li>
+    </ol>
+    <p class="muted">Sources: support ticket workbook (Tickets and MS failure summary) and the synchronized VM Stability incident, alert and remediation exports. Ticket histories are condensed and may omit primary RCA details.</p>
+  </section>
+</main>
+</body>
+</html>
