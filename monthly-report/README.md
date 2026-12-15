@@ -47,7 +47,7 @@ Readers need **Storage Blob Data Reader** on the storage account; the deploying 
 
 ## Admin actions needed for full coverage
 
-The job reports only what its identity can read. Gaps appear in the report's Coverage section, apart from the subscription-level gap in step 2 below.
+The job reports only what its identity can read. Gaps appear in the report's Coverage section, apart from the subscription-level gap in step 2 below. The approval-ready request for the Operations team is in [PERMISSIONS_REQUEST.md](PERMISSIONS_REQUEST.md).
 
 1. **`Navitaire` tenant (df722068-5fa4-4ebb-9e7f-1aa5ffa6b96f).** This tenant holds most tickets, including Operations and the airline subscriptions.
    - A Global Administrator or Cloud Application Administrator of that tenant opens
