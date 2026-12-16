@@ -1,5 +1,7 @@
 # Monthly Azure support ticket report
 
+> Full technical documentation: [DOCUMENTATION.md](DOCUMENTATION.md). Permissions request for the Operations team: [PERMISSIONS_REQUEST.md](PERMISSIONS_REQUEST.md).
+
 An Azure Automation job that runs on the **first Tuesday of every month at 09:00 America/Chicago**. It reports on the support tickets opened in the **previous calendar month** in the Navitaire Azure tenants:
 
 - **How each ticket was resolved.** A category is assigned from Microsoft's case messages, with the deciding sentence quoted as evidence.
